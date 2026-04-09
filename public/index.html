@@ -1,0 +1,953 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="SNS FinanceAI is a self-built rupee-based financial operating system with bank statement import, OCR receipt ingestion, net-worth tracking, recurring automation, family finance, and local CFO intelligence."
+    />
+    <title>SNS FinanceAI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-mark">S</span>
+          <div>
+            <strong>SNS FinanceAI</strong>
+            <small>Private CFO system with local document intelligence</small>
+          </div>
+        </div>
+        <div class="topbar-actions hidden" id="user-header">
+          <span class="mini-stat" id="notification-status">Notifications off</span>
+          <button class="button button-secondary" id="notification-permission-button" type="button">Enable alerts</button>
+          <span id="header-name"></span>
+          <button class="button button-secondary" id="logout-button" type="button">Log out</button>
+        </div>
+      </header>
+
+      <main>
+        <section class="hero" id="marketing-view">
+          <div class="hero-copy">
+            <p class="eyebrow">Self-built financial operating system</p>
+            <h1>SNS AI now runs money management, imports, forecasting, and document analysis in rupees.</h1>
+            <p class="lede">
+              Upload bank statements, import receipts and bills with OCR, track family finances,
+              automate recurring payments, monitor net worth, and ask professional CFO-grade
+              questions against your own financial records without any external AI API.
+            </p>
+            <div class="hero-pills">
+              <span>Bank statement import</span>
+              <span>OCR receipt ingestion</span>
+              <span>Family + net-worth + automation</span>
+              <span>Local multi-factor prediction layer</span>
+            </div>
+          </div>
+
+          <div class="auth-panel">
+            <div class="auth-tabs">
+              <button type="button" class="auth-tab is-active" data-mode="login">Log In</button>
+              <button type="button" class="auth-tab" data-mode="register">Create Account</button>
+            </div>
+
+            <form id="login-form" class="auth-form">
+              <label>
+                Email
+                <input type="email" name="email" required />
+              </label>
+              <label>
+                Password
+                <input type="password" name="password" minlength="8" required />
+              </label>
+              <button class="button button-primary" type="submit">Open CFO Dashboard</button>
+            </form>
+
+            <form id="register-form" class="auth-form hidden">
+              <label>
+                Full name
+                <input type="text" name="name" required />
+              </label>
+              <label>
+                Email
+                <input type="email" name="email" required />
+              </label>
+              <label>
+                Password
+                <input type="password" name="password" minlength="8" required />
+              </label>
+              <button class="button button-primary" type="submit">Build My Financial OS</button>
+            </form>
+
+            <p class="status-message" id="auth-status">The whole system is rupee-native and built around your own local finance intelligence layer.</p>
+          </div>
+        </section>
+
+        <section class="app hidden" id="app-view">
+          <div class="intro-card">
+            <div>
+              <p class="eyebrow">SNS CFO Command</p>
+              <h2 id="greeting">Welcome</h2>
+              <p id="briefing-intro"></p>
+            </div>
+            <div class="intro-actions">
+              <span class="mini-stat" id="next-best-action"></span>
+            </div>
+          </div>
+
+          <section class="summary-grid" id="summary-grid"></section>
+
+          <section class="workspace-grid">
+            <article class="panel">
+              <div class="panel-head">
+                <div>
+                  <p class="eyebrow">Onboarding and CFO coaching</p>
+                  <h3>What is still missing and what to do next</h3>
+                </div>
+              </div>
+              <ul class="action-list" id="missing-list"></ul>
+              <div class="recommendations" id="recommendations"></div>
+            </article>
+
+            <article class="panel accent-panel">
+              <div class="panel-head">
+                <div>
+                  <p class="eyebrow">Management command center</p>
+                  <h3>Controls, allocation, and operating posture</h3>
+                </div>
+              </div>
+              <div class="stack-board" id="command-board"></div>
+            </article>
+          </section>
+
+          <section class="insight-grid">
+            <article class="panel">
+              <div class="panel-head">
+                <div>
+                  <p class="eyebrow">Forecast and prediction</p>
+                  <h3>Trend chart and scenario engine</h3>
+                </div>
+              </div>
+              <div class="forecast-chart" id="forecast-chart"></div>
+              <div class="stack-board" id="prediction-board"></div>
+            </article>
+
+            <article class="panel">
+              <div class="panel-head">
+                <div>
+                  <p class="eyebrow">Behavior and debt</p>
+                  <h3>Spend pattern and loan strategy</h3>
+                </div>
+              </div>
+              <div class="behavior-list" id="behavior-list"></div>
+              <div class="loan-strategy" id="loan-strategy"></div>
+            </article>
+
+            <article class="panel">
+              <div class="panel-head">
+                <div>
+                  <p class="eyebrow">Net worth and investments</p>
+                  <h3>Balance sheet and SIP readiness</h3>
+                </div>
+              </div>
+              <div class="stack-board" id="networth-board"></div>
+              <div class="stack-board" id="investment-board"></div>
+            </article>
+          </section>
+
+          <section class="insight-grid">
+            <article class="panel accent-panel">
+              <div class="panel-head">
+                <div>
+                  <p class="eyebrow">Recurring automation</p>
+                  <h3>Automated bills and upcoming obligations</h3>
+                </div>
+                <button class="button button-secondary" id="run-automation" type="button">Run bill automation</button>
+              </div>
+              <div class="stack-board" id="recurring-board"></div>
+              <div class="stack-board" id="calendar-board"></div>
+            </article>
+
+            <article class="panel">
+              <div class="panel-head">
+                <div>
+                  <p class="eyebrow">Family accounts</p>
+                  <h3>Household members and ownership rollups</h3>
+                </div>
+              </div>
+              <div class="stack-board" id="family-board"></div>
+            </article>
+
+            <article class="panel">
+              <div class="panel-head">
+                <div>
+                  <p class="eyebrow">Goal and model</p>
+                  <h3>Goal tracking and local training state</h3>
+                </div>
+              </div>
+              <div class="stack-board" id="goal-board"></div>
+              <div class="stack-board" id="model-board"></div>
+            </article>
+          </section>
+
+          <section class="insight-grid">
+            <article class="panel accent-panel">
+              <div class="panel-head">
+                <div>
+                  <p class="eyebrow">Document intelligence</p>
+                  <h3>Imported statements, bills, and receipts</h3>
+                </div>
+              </div>
+              <div class="stack-board" id="documents-board"></div>
+            </article>
+
+            <article class="panel">
+              <div class="panel-head">
+                <div>
+                  <p class="eyebrow">SNS AI</p>
+                  <h3>Brief professional CFO answers</h3>
+                </div>
+              </div>
+              <form id="ai-form" class="stack-form">
+                <label>
+                  Your question
+                  <textarea
+                    name="message"
+                    rows="4"
+                    placeholder="Can I afford a Rs 85000 laptop? What should I do first this month? Should I increase SIP or debt prepayment?"
+                    required
+                  ></textarea>
+                </label>
+                <button class="button button-primary" type="submit">Ask SNS AI</button>
+              </form>
+              <div class="chat-feed" id="chat-feed"></div>
+            </article>
+          </section>
+
+          <section class="insight-grid">
+            <article class="panel accent-panel">
+              <div class="panel-head">
+                <div>
+                  <p class="eyebrow">Local training pipeline</p>
+                  <h3>Custom financial language model</h3>
+                </div>
+                <button class="button button-secondary" id="train-model-button" type="button">Train local model</button>
+              </div>
+              <div class="stack-board" id="training-board"></div>
+            </article>
+
+            <article class="panel">
+              <div class="panel-head">
+                <div>
+                  <p class="eyebrow">Statement reconciliation</p>
+                  <h3>Expected flows, duplicates, and unmatched entries</h3>
+                </div>
+              </div>
+              <div class="stack-board" id="reconciliation-board"></div>
+            </article>
+
+            <article class="panel">
+              <div class="panel-head">
+                <div>
+                  <p class="eyebrow">Anomaly detection</p>
+                  <h3>Large outliers and suspicious patterns</h3>
+                </div>
+              </div>
+              <div class="stack-board" id="anomaly-board"></div>
+            </article>
+          </section>
+
+          <section class="workspace-grid">
+            <article class="panel accent-panel">
+              <div class="panel-head">
+                <div>
+                  <p class="eyebrow">Notification center</p>
+                  <h3>Alerts, reminders, and system messages</h3>
+                </div>
+                <button class="button button-secondary" id="mark-notifications-read" type="button">Mark all read</button>
+              </div>
+              <div class="stack-board" id="notification-board"></div>
+            </article>
+          </section>
+
+          <section class="tools-grid">
+            <article class="panel">
+              <div class="panel-head">
+                <div>
+                  <p class="eyebrow">Profile and governance</p>
+                  <h3>Reserve, goal, savings, and risk settings</h3>
+                </div>
+              </div>
+              <form id="profile-form" class="stack-form">
+                <div class="form-grid form-grid-3">
+                  <label>
+                    Cash reserve (Rs)
+                    <input type="number" name="cashReserve" min="0" step="0.01" />
+                  </label>
+                  <label>
+                    Monthly savings target (Rs)
+                    <input type="number" name="monthlySavingsTarget" min="0" step="0.01" />
+                  </label>
+                  <label>
+                    Emergency target months
+                    <input type="number" name="emergencyTargetMonths" min="3" step="1" value="6" />
+                  </label>
+                </div>
+                <div class="form-grid">
+                  <label>
+                    Primary goal name
+                    <input type="text" name="primaryGoalName" placeholder="House down payment, education fund, business capital" />
+                  </label>
+                  <label>
+                    Goal amount (Rs)
+                    <input type="number" name="primaryGoalAmount" min="0" step="0.01" />
+                  </label>
+                </div>
+                <div class="form-grid">
+                  <label>
+                    Goal target date
+                    <input type="date" name="goalTargetDate" />
+                  </label>
+                  <label>
+                    Risk comfort
+                    <select name="riskComfort">
+                      <option value="conservative">Conservative</option>
+                      <option value="moderate">Moderate</option>
+                      <option value="aggressive">Aggressive</option>
+                    </select>
+                  </label>
+                  <label>
+                    Investment readiness
+                    <select name="investmentReadiness">
+                      <option value="beginner">Beginner</option>
+                      <option value="growing">Growing</option>
+                      <option value="advanced">Advanced</option>
+                    </select>
+                  </label>
+                </div>
+                <button class="button button-primary" type="submit">Save profile</button>
+              </form>
+            </article>
+
+            <article class="panel accent-panel">
+              <div class="panel-head">
+                <div>
+                  <p class="eyebrow">Notification settings</p>
+                  <h3>Background push, email, SMS, and quiet hours</h3>
+                </div>
+                <button class="button button-secondary" id="send-test-notification" type="button">Send test alert</button>
+              </div>
+              <form id="notification-settings-form" class="stack-form">
+                <div class="form-grid form-grid-3">
+                  <label class="checkbox">
+                    <input type="checkbox" name="enabled" checked />
+                    Notifications enabled
+                  </label>
+                  <label class="checkbox">
+                    <input type="checkbox" name="inApp" checked />
+                    In-app center
+                  </label>
+                  <label class="checkbox">
+                    <input type="checkbox" name="push" checked />
+                    Background browser push
+                  </label>
+                  <label class="checkbox">
+                    <input type="checkbox" name="email" />
+                    Email reminders
+                  </label>
+                  <label class="checkbox">
+                    <input type="checkbox" name="sms" />
+                    SMS reminders
+                  </label>
+                </div>
+                <div class="form-grid form-grid-3">
+                  <label class="checkbox">
+                    <input type="checkbox" name="reminders" checked />
+                    Reminders
+                  </label>
+                  <label class="checkbox">
+                    <input type="checkbox" name="alerts" checked />
+                    Alerts
+                  </label>
+                  <label class="checkbox">
+                    <input type="checkbox" name="messages" checked />
+                    Messages
+                  </label>
+                  <label class="checkbox">
+                    <input type="checkbox" name="system" checked />
+                    System notices
+                  </label>
+                </div>
+                <div class="form-grid">
+                  <label>
+                    Notification email
+                    <input type="email" name="contactEmail" placeholder="name@example.com" />
+                  </label>
+                  <label>
+                    SMS phone number
+                    <input type="text" name="contactPhone" placeholder="+91XXXXXXXXXX" />
+                  </label>
+                </div>
+                <div class="form-grid">
+                  <label class="checkbox">
+                    <input type="checkbox" name="quietHoursEnabled" />
+                    Quiet hours
+                  </label>
+                  <label>
+                    Quiet start
+                    <input type="time" name="quietHoursStart" value="22:00" />
+                  </label>
+                  <label>
+                    Quiet end
+                    <input type="time" name="quietHoursEnd" value="07:00" />
+                  </label>
+                </div>
+                <p class="status-message" id="notification-settings-status">
+                  Browser push works on this device after you enable alerts. Email and SMS use live providers when configured, and otherwise write to secure local outboxes.
+                </p>
+                <button class="button button-primary" type="submit">Save notification settings</button>
+              </form>
+            </article>
+
+            <article class="panel">
+              <div class="panel-head">
+                <div>
+                  <p class="eyebrow">Family member</p>
+                  <h3>Add a household member</h3>
+                </div>
+              </div>
+              <form id="family-form" class="stack-form">
+                <div class="form-grid">
+                  <label>
+                    Name
+                    <input type="text" name="name" placeholder="Name" required />
+                  </label>
+                  <label>
+                    Relation
+                    <input type="text" name="relation" placeholder="Spouse, child, parent" />
+                  </label>
+                  <label>
+                    Email
+                    <input type="email" name="email" placeholder="Optional" />
+                  </label>
+                  <label>
+                    Phone
+                    <input type="text" name="phone" placeholder="Optional" />
+                  </label>
+                </div>
+                <button class="button button-primary" type="submit">Add family member</button>
+              </form>
+            </article>
+
+            <article class="panel">
+              <div class="panel-head">
+                <div>
+                  <p class="eyebrow">Income intake</p>
+                  <h3>Add earning source</h3>
+                </div>
+              </div>
+              <form id="earnings-form" class="stack-form record-form">
+                <div class="form-grid">
+                  <label>
+                    Owner
+                    <select name="ownerId" data-owner-select></select>
+                  </label>
+                  <label>
+                    Source
+                    <input type="text" name="source" placeholder="Salary, freelance, rent" required />
+                  </label>
+                  <label>
+                    Amount (Rs)
+                    <input type="number" name="amount" min="0" step="0.01" required />
+                  </label>
+                  <label>
+                    Frequency
+                    <select name="frequency">
+                      <option value="monthly">Monthly</option>
+                      <option value="weekly">Weekly</option>
+                      <option value="biweekly">Biweekly</option>
+                      <option value="quarterly">Quarterly</option>
+                      <option value="yearly">Yearly</option>
+                    </select>
+                  </label>
+                  <label>
+                    Next credit date
+                    <input type="date" name="nextDate" />
+                  </label>
+                  <label>
+                    Type
+                    <input type="text" name="type" placeholder="salary, bonus, business" />
+                  </label>
+                </div>
+                <button class="button button-primary" type="submit">Add income source</button>
+              </form>
+            </article>
+
+            <article class="panel">
+              <div class="panel-head">
+                <div>
+                  <p class="eyebrow">Expense capture</p>
+                  <h3>Add recurring expense</h3>
+                </div>
+              </div>
+              <form id="expenses-form" class="stack-form record-form">
+                <div class="form-grid">
+                  <label>
+                    Owner
+                    <select name="ownerId" data-owner-select></select>
+                  </label>
+                  <label>
+                    Expense name
+                    <input type="text" name="label" placeholder="Rent, groceries, fee" required />
+                  </label>
+                  <label>
+                    Category
+                    <input type="text" name="category" placeholder="housing, food, utilities" />
+                  </label>
+                  <label>
+                    Amount (Rs)
+                    <input type="number" name="amount" min="0" step="0.01" required />
+                  </label>
+                  <label>
+                    Frequency
+                    <select name="frequency">
+                      <option value="monthly">Monthly</option>
+                      <option value="weekly">Weekly</option>
+                      <option value="daily">Daily</option>
+                      <option value="quarterly">Quarterly</option>
+                      <option value="yearly">Yearly</option>
+                    </select>
+                  </label>
+                  <label>
+                    Due date
+                    <input type="date" name="dueDate" />
+                  </label>
+                </div>
+                <label class="checkbox">
+                  <input type="checkbox" name="essential" />
+                  Essential expense
+                </label>
+                <button class="button button-primary" type="submit">Add expense</button>
+              </form>
+            </article>
+
+            <article class="panel">
+              <div class="panel-head">
+                <div>
+                  <p class="eyebrow">Loan intelligence</p>
+                  <h3>Add loan record</h3>
+                </div>
+              </div>
+              <form id="loans-form" class="stack-form record-form">
+                <div class="form-grid">
+                  <label>
+                    Owner
+                    <select name="ownerId" data-owner-select></select>
+                  </label>
+                  <label>
+                    Lender
+                    <input type="text" name="lender" placeholder="Bank or lender" required />
+                  </label>
+                  <label>
+                    Principal (Rs)
+                    <input type="number" name="principal" min="0" step="0.01" required />
+                  </label>
+                  <label>
+                    Current balance (Rs)
+                    <input type="number" name="balance" min="0" step="0.01" />
+                  </label>
+                  <label>
+                    Interest rate %
+                    <input type="number" name="annualRate" min="0" step="0.01" />
+                  </label>
+                  <label>
+                    Remaining months
+                    <input type="number" name="remainingMonths" min="1" step="1" />
+                  </label>
+                </div>
+                <div class="form-grid">
+                  <label>
+                    Total term (months)
+                    <input type="number" name="termMonths" min="1" step="1" />
+                  </label>
+                  <label>
+                    Start date
+                    <input type="date" name="startDate" />
+                  </label>
+                </div>
+                <button class="button button-primary" type="submit">Add loan</button>
+              </form>
+            </article>
+
+            <article class="panel">
+              <div class="panel-head">
+                <div>
+                  <p class="eyebrow">Net worth entry</p>
+                  <h3>Add asset or liability</h3>
+                </div>
+              </div>
+              <form id="assets-form" class="stack-form record-form">
+                <div class="form-grid">
+                  <label>
+                    Owner
+                    <select name="ownerId" data-owner-select></select>
+                  </label>
+                  <label>
+                    Kind
+                    <select name="kind">
+                      <option value="asset">Asset</option>
+                      <option value="liability">Liability</option>
+                    </select>
+                  </label>
+                  <label>
+                    Name
+                    <input type="text" name="label" placeholder="FD, vehicle, gold, credit card" required />
+                  </label>
+                  <label>
+                    Category
+                    <input type="text" name="category" placeholder="cash, property, debt, vehicle" />
+                  </label>
+                  <label>
+                    Current value (Rs)
+                    <input type="number" name="currentValue" min="0" step="0.01" required />
+                  </label>
+                </div>
+                <button class="button button-primary" type="submit">Add balance-sheet item</button>
+              </form>
+            </article>
+
+            <article class="panel accent-panel">
+              <div class="panel-head">
+                <div>
+                  <p class="eyebrow">Recurring bill automation</p>
+                  <h3>Add automated bill</h3>
+                </div>
+              </div>
+              <form id="recurring-form" class="stack-form record-form">
+                <div class="form-grid">
+                  <label>
+                    Owner
+                    <select name="ownerId" data-owner-select></select>
+                  </label>
+                  <label>
+                    Bill name
+                    <input type="text" name="label" placeholder="Internet, school fee, rent" required />
+                  </label>
+                  <label>
+                    Category
+                    <input type="text" name="category" placeholder="utilities, education, housing" />
+                  </label>
+                  <label>
+                    Amount (Rs)
+                    <input type="number" name="amount" min="0" step="0.01" required />
+                  </label>
+                  <label>
+                    Frequency
+                    <select name="frequency">
+                      <option value="monthly">Monthly</option>
+                      <option value="weekly">Weekly</option>
+                      <option value="quarterly">Quarterly</option>
+                      <option value="yearly">Yearly</option>
+                    </select>
+                  </label>
+                  <label>
+                    Next due date
+                    <input type="date" name="nextDueDate" />
+                  </label>
+                </div>
+                <div class="form-grid">
+                  <label class="checkbox">
+                    <input type="checkbox" name="autoRecord" checked />
+                    Auto-create transaction when due
+                  </label>
+                  <label class="checkbox">
+                    <input type="checkbox" name="essential" checked />
+                    Essential bill
+                  </label>
+                </div>
+                <button class="button button-primary" type="submit">Add recurring bill</button>
+              </form>
+            </article>
+
+            <article class="panel">
+              <div class="panel-head">
+                <div>
+                  <p class="eyebrow">Transaction ledger</p>
+                  <h3>Add manual transaction</h3>
+                </div>
+              </div>
+              <form id="transactions-form" class="stack-form record-form">
+                <div class="form-grid">
+                  <label>
+                    Owner
+                    <select name="ownerId" data-owner-select></select>
+                  </label>
+                  <label>
+                    Type
+                    <select name="kind">
+                      <option value="expense">Expense</option>
+                      <option value="income">Income</option>
+                      <option value="loan_payment">Loan payment</option>
+                      <option value="loan_inflow">Loan inflow</option>
+                      <option value="investment">Investment</option>
+                      <option value="investment_gain">Investment gain</option>
+                    </select>
+                  </label>
+                  <label>
+                    Category
+                    <input type="text" name="category" placeholder="shopping, salary, travel" />
+                  </label>
+                  <label>
+                    Amount (Rs)
+                    <input type="number" name="amount" min="0" step="0.01" required />
+                  </label>
+                  <label>
+                    Date
+                    <input type="date" name="date" />
+                  </label>
+                  <label>
+                    Notes
+                    <input type="text" name="notes" placeholder="Optional" />
+                  </label>
+                </div>
+                <button class="button button-primary" type="submit">Add transaction</button>
+              </form>
+            </article>
+
+            <article class="panel">
+              <div class="panel-head">
+                <div>
+                  <p class="eyebrow">Purchase planner</p>
+                  <h3>Ask whether to buy, save, or borrow</h3>
+                </div>
+              </div>
+              <form id="purchase-form" class="stack-form">
+                <div class="form-grid">
+                  <label>
+                    Item or goal
+                    <input type="text" name="itemName" placeholder="Laptop, bike, course, machinery" required />
+                  </label>
+                  <label>
+                    Cost (Rs)
+                    <input type="number" name="cost" min="0" step="0.01" required />
+                  </label>
+                  <label>
+                    Upfront cash (Rs)
+                    <input type="number" name="upfront" min="0" step="0.01" value="0" />
+                  </label>
+                  <label>
+                    Target months
+                    <input type="number" name="targetMonths" min="1" step="1" value="6" />
+                  </label>
+                  <label>
+                    Loan interest %
+                    <input type="number" name="annualRate" min="0" step="0.01" value="12" />
+                  </label>
+                  <label>
+                    Loan term (months)
+                    <input type="number" name="termMonths" min="1" step="1" value="12" />
+                  </label>
+                </div>
+                <button class="button button-primary" type="submit">Run purchase analysis</button>
+              </form>
+              <div class="planner-output hidden" id="planner-output"></div>
+            </article>
+
+            <article class="panel accent-panel">
+              <div class="panel-head">
+                <div>
+                  <p class="eyebrow">Bank statement import</p>
+                  <h3>Upload CSV, PDF, or text statement</h3>
+                </div>
+              </div>
+              <form id="statement-import-form" class="stack-form">
+                <div class="form-grid">
+                  <label>
+                    Label
+                    <input type="text" name="label" placeholder="March 2026 HDFC statement" />
+                  </label>
+                  <label>
+                    Bank name
+                    <input type="text" name="bankName" placeholder="Bank name" />
+                  </label>
+                  <label>
+                    Account name
+                    <input type="text" name="accountName" placeholder="Salary account, joint account" />
+                  </label>
+                  <label>
+                    Family owner
+                    <select name="familyMemberId" data-owner-select include-primary="false"></select>
+                  </label>
+                </div>
+                <label>
+                  Statement file
+                  <input type="file" name="file" accept=".csv,.txt,.pdf,image/*" required />
+                </label>
+                <button class="button button-primary" type="submit">Import bank statement</button>
+              </form>
+            </article>
+
+            <article class="panel accent-panel">
+              <div class="panel-head">
+                <div>
+                  <p class="eyebrow">Receipt and bill OCR</p>
+                  <h3>Upload image or PDF bill</h3>
+                </div>
+              </div>
+              <form id="receipt-import-form" class="stack-form">
+                <div class="form-grid">
+                  <label>
+                    Label
+                    <input type="text" name="label" placeholder="Electricity bill or supermarket receipt" />
+                  </label>
+                  <label>
+                    Type
+                    <select name="kind">
+                      <option value="receipt">Receipt</option>
+                      <option value="bill">Bill</option>
+                    </select>
+                  </label>
+                  <label>
+                    Category
+                    <input type="text" name="category" placeholder="utilities, groceries, fuel" />
+                  </label>
+                  <label>
+                    Family owner
+                    <select name="familyMemberId" data-owner-select include-primary="false"></select>
+                  </label>
+                </div>
+                <label>
+                  Receipt or bill file
+                  <input type="file" name="file" accept=".pdf,image/*" required />
+                </label>
+                <button class="button button-primary" type="submit">Import receipt or bill</button>
+              </form>
+            </article>
+
+            <article class="panel">
+              <div class="panel-head">
+                <div>
+                  <p class="eyebrow">Statement Q&amp;A</p>
+                  <h3>Ask a doubt about an uploaded document</h3>
+                </div>
+              </div>
+              <form id="document-question-form" class="stack-form">
+                <label>
+                  Document
+                  <select name="documentId" id="document-select"></select>
+                </label>
+                <label>
+                  Question
+                  <textarea name="question" rows="4" placeholder="How much was spent in this statement? What is the largest debit? What was the total on this receipt?" required></textarea>
+                </label>
+                <button class="button button-primary" type="submit">Ask about uploaded document</button>
+              </form>
+            </article>
+          </section>
+
+          <section class="records-grid">
+            <article class="panel">
+              <div class="panel-head">
+                <div>
+                  <p class="eyebrow">Income records</p>
+                  <h3>Tracked earning sources</h3>
+                </div>
+              </div>
+              <div class="table-shell" id="earnings-table"></div>
+            </article>
+
+            <article class="panel">
+              <div class="panel-head">
+                <div>
+                  <p class="eyebrow">Expense records</p>
+                  <h3>Recurring expenses and cash drains</h3>
+                </div>
+              </div>
+              <div class="table-shell" id="expenses-table"></div>
+            </article>
+
+            <article class="panel">
+              <div class="panel-head">
+                <div>
+                  <p class="eyebrow">Loan records</p>
+                  <h3>Balances, rate, duration</h3>
+                </div>
+              </div>
+              <div class="table-shell" id="loans-table"></div>
+            </article>
+
+            <article class="panel">
+              <div class="panel-head">
+                <div>
+                  <p class="eyebrow">Transactions</p>
+                  <h3>Manual, imported, and automated events</h3>
+                </div>
+              </div>
+              <div class="table-shell" id="transactions-table"></div>
+            </article>
+
+            <article class="panel">
+              <div class="panel-head">
+                <div>
+                  <p class="eyebrow">Family members</p>
+                  <h3>Household participants</h3>
+                </div>
+              </div>
+              <div class="table-shell" id="family-table"></div>
+            </article>
+
+            <article class="panel">
+              <div class="panel-head">
+                <div>
+                  <p class="eyebrow">Net worth records</p>
+                  <h3>Assets and liabilities</h3>
+                </div>
+              </div>
+              <div class="table-shell" id="assets-table"></div>
+            </article>
+
+            <article class="panel">
+              <div class="panel-head">
+                <div>
+                  <p class="eyebrow">Recurring bills</p>
+                  <h3>Automation registry</h3>
+                </div>
+              </div>
+              <div class="table-shell" id="recurring-table"></div>
+            </article>
+
+            <article class="panel">
+              <div class="panel-head">
+                <div>
+                  <p class="eyebrow">Document vault</p>
+                  <h3>Imported statements, receipts, and bills</h3>
+                </div>
+              </div>
+              <div class="table-shell" id="documents-table"></div>
+            </article>
+
+            <article class="panel">
+              <div class="panel-head">
+                <div>
+                  <p class="eyebrow">Purchase plans</p>
+                  <h3>Saved affordability decisions</h3>
+                </div>
+              </div>
+              <div class="table-shell" id="plans-table"></div>
+            </article>
+          </section>
+        </section>
+      </main>
+    </div>
+
+    <div class="toast hidden" id="toast"></div>
+    <script src="/app.js"></script>
+  </body>
+</html>

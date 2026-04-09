@@ -1,0 +1,22 @@
+{
+  "name": "sns-financeai-system",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Self-hosted financial management system with SNS CFO intelligence",
+  "scripts": {
+    "start": "node server.js",
+    "check": "node --check server.js && node --check src/auth.js && node --check src/db.js && node --check src/document-engine.js && node --check src/local-intelligence.js && node --check src/notification-engine.js && node --check src/finance-engine.js && node --check public/app.js && node --check public/sw.js"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "dependencies": {
+    "csv-parse": "^5.5.6",
+    "express": "^5.1.0",
+    "multer": "^2.0.2",
+    "nodemailer": "^8.0.4",
+    "pdf-parse": "^1.1.1",
+    "tesseract.js": "^5.1.1",
+    "web-push": "^3.6.7"
+  }
+}

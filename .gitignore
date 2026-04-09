@@ -1,0 +1,5 @@
+node_modules/
+.financeai-server.pid
+.financeai-server.log
+data/financeai-db.json
+data/uploads/
