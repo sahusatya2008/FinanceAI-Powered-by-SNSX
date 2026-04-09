@@ -57,4 +57,7 @@ If email or SMS credentials are missing, SNS FinanceAI writes those messages to:
 
 - `data/outbox/email-outbox.jsonl`
 - `data/outbox/sms-outbox.jsonl`
-# FinanceAI-Powered-by-SNSX
+  
+# Developer & Note
+- Satya Narayan Sahu
+- This entire system fully owned by Satya Narayan Sahu and don't allow for any open source uses to other developers
